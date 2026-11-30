@@ -6,7 +6,7 @@
     {
       "name": "playbook-core",
       "source": "./plugins/playbook-core",
-      "description": "Stack-agnostic rules: per-module and app-level changelogs, Conventional Commits, project hygiene."
+      "description": "Stack-agnostic rules: per-module and app-level changelogs, Conventional Commits, project hygiene, loop engineering."
     },
     {
       "name": "playbook-flutter-stacked",

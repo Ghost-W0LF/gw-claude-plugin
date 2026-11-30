@@ -1,6 +1,8 @@
 {
   "name": "playbook-core",
-  "version": "0.5.1",
-  "description": "Stack-agnostic working rules: per-module and app-level changelogs, Conventional Commits, project hygiene, Obsidian vault notes.",
-  "author": { "name": "Ghost-W0LF" }
+  "version": "0.6.0",
+  "description": "Stack-agnostic working rules: per-module and app-level changelogs, Conventional Commits, project hygiene, Obsidian vault notes, loop engineering (unattended slice loops with an independent reviewer).",
+  "author": {
+    "name": "Ghost-W0LF"
+  }
 }
