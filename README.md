@@ -45,6 +45,8 @@ Done. From now on Claude follows the rules in this project without further teach
 - **Module changelogs:** every feature module has a `CHANGELOG.md` at its root, created with the module and updated in the same change as the code (files, current behavior, chronological changes, decisions, known gaps).
 - **App-level changelog:** a change touching more than one module also gets an entry in `docs/CHANGELOG.md`.
 - **Docs in step with code:** update `CLAUDE.md` (and any screens/flows doc) when flow, architecture, tech or routes change.
+- **Bug fixes (`bugfix-playbook`):** intake, then root cause + proposed fix, which the user confirms (the one gate). Implement, static checks, independent diff review, local micro-commits and a report then run automatically, stopping only for critical decisions (scope growth, auth/security risk, API contract change, new dependency, push/PR).
+- **New features (`feature-playbook`):** intake, research with an options table and dated sources (Gate 1), design and plan with milestones, contracts and user actions (Gate 2). Setup, milestone builds, checks, tests, review, local micro-commits and a report then run automatically, stopping only for critical decisions.
 - **Commits:** Conventional Commits, small logical commits, only when asked, never push unless asked, never commit secrets.
 - **Flutter pack:** strict MVVM (Service → Repository → ViewModel → View), `flutter_screenutil` sizing, color tokens only, reusable widgets in `base/widgets/`, one commit per architectural layer.
 
