@@ -33,6 +33,8 @@ Read-only. No edits. One message, these parts in order:
 6. **Decisions needed**: each with a recommended default. Ask only what the code and request cannot answer.
 7. **Estimate**: files, agents (normally none), rough token cost.
 
+Before waiting, save this report as `findings/<date>-<slug>.md` in the Obsidian vault (see the `obsidian-notes` skill; skip silently if no vault).
+
 Then wait. The user's confirmation (or answers to the decisions) is the only required approval. If they change the plan, restate the revised plan in two or three lines and proceed; do not rerun the whole report.
 
 ## Steps 2-6: automatic after confirmation
@@ -63,7 +65,9 @@ Fix real in-scope findings and rerun Step 3. A finding that needs a design choic
 - Confirming Step 1 authorizes these local commits. **Never push, open PRs or amend existing commits** unless asked.
 
 ### Step 6. Report
-One short message:
+Append an `## Outcome` section to the finding note (commits, what was verified and not).
+
+Then one short message:
 - What was wrong and what changed (commit list).
 - Check results, and clearly what was **not** verified (for example on-device behavior).
 - Manual test steps.
@@ -100,9 +104,9 @@ When stopping, ask once: what was found, the options, a recommended default, and
 ## Checklist
 
 - [ ] Step 0: attachments opened, `git status` checked
-- [ ] Step 1: symptom, root cause (confirmed/hypothesis), fix, risk, decisions, estimate; user confirmed
+- [ ] Step 1: symptom, root cause (confirmed/hypothesis), fix, risk, decisions, estimate; saved to the vault; user confirmed
 - [ ] Step 2: approved change only, l10n done, no bulk formatting
 - [ ] Step 3: analyzer clean on touched files, diff has no noise
 - [ ] Step 4: review done, in-scope findings fixed
 - [ ] Step 5: micro commits, local only
-- [ ] Step 6: report with unverified items and test steps
+- [ ] Step 6: report with unverified items and test steps; finding note in the Obsidian vault updated

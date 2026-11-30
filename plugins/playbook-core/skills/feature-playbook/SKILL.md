@@ -46,6 +46,8 @@ Goal: understand the problem and options well enough that the user can pick a di
 6. **Questions for the user**, each with a recommended default. Ask only what research cannot answer.
 7. Sources (with versions/dates).
 
+Before stopping, save the report as `research/<topic>.md` in the Obsidian vault (see the `obsidian-notes` skill; skip silently if no vault). Update it if the user's answers change the findings.
+
 **GATE 1: stop.** The user confirms findings, picks the direction, answers the questions. If answers change the picture materially, update the findings briefly; do not rerun the research.
 
 ## Step 2. Design and plan (read-only), then GATE 2
@@ -64,6 +66,8 @@ Design inside the project's rules in `CLAUDE.md` (layering, typed errors, locali
 9. **Test plan**: unit tests where practical; manual device test steps per platform and environment; what cannot be verified without external setup.
 10. **User actions**: checklist of things only the user/team can do (consoles, keys, backend, test accounts), with the milestone each unblocks.
 11. **Decisions** with recommended defaults, and the **estimate** (files, milestones, rough token cost).
+
+Before stopping, save the design as `decisions/<date>-<slug>.md` in the Obsidian vault and link it to the research note.
 
 **GATE 2: stop.** The user confirms design, dependency list and decisions. This is the last required approval.
 
@@ -94,6 +98,8 @@ Fix in-scope findings and rerun Steps 5-6. Out-of-scope findings are reported, n
 Follow `commit-conventions`: one concern per commit, ordered so each builds (for example deps, l10n, service, repository, view model, UI). Stage files by explicit path. Gate 2 confirmation authorizes these local commits. **Never push, open PRs or amend** unless asked.
 
 ### Step 9. Report
+Append an `## Outcome` section to the vault notes (commits, what was verified and not).
+
 - What was built, by milestone and commit.
 - Check and test results; what is **not verified** (device, store, sandbox).
 - **User actions still open**, in the order they unblock work.
@@ -133,10 +139,10 @@ When stopping, ask once: what was found, the options, a recommended default, and
 ## Checklist
 
 - [ ] Step 0: request restated, attachments opened, `git status`, existing code surveyed
-- [ ] Step 1: options table, dated sources, prerequisites classified, questions with defaults; **Gate 1 confirmed**
+- [ ] Step 1: options table, dated sources, prerequisites classified, questions with defaults; research note in the vault; **Gate 1 confirmed**
 - [ ] Step 2: architecture, data flow, contracts, state, config/secrets, UI, deps, milestones, tests, user actions; **Gate 2 confirmed**
 - [ ] Step 3: dependencies and platform config in place
 - [ ] Steps 4-6: each milestone built, analyzer clean, tests run
 - [ ] Step 7: independent review done, in-scope findings fixed
 - [ ] Step 8: micro commits, local only
-- [ ] Step 9: report with unverified items and open user actions
+- [ ] Step 9: report with unverified items and open user actions; vault notes updated
