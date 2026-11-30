@@ -16,12 +16,18 @@ The user keeps a personal knowledge vault (a git repo, synced between machines b
 ## Layout
 
 ```
-<vault>/<project>/research/<topic>.md
-<vault>/<project>/findings/<YYYY-MM-DD>-<slug>.md
-<vault>/<project>/decisions/<YYYY-MM-DD>-<slug>.md
+<vault>/<stack>/research/<topic>.md
+<vault>/<stack>/findings/<YYYY-MM-DD>-<slug>.md
+<vault>/<stack>/decisions/<YYYY-MM-DD>-<slug>.md
 ```
 
-`<project>` is the git root folder name with platform suffixes dropped (`breathe-out-flutter` -> `breathe-out`); reuse an existing folder if one matches. Create missing folders. Slugs are lowercase-kebab.
+Notes are organized **by tech stack, not by project**, so knowledge is reusable across projects.
+
+- `<stack>` is the primary framework or language of the work, lowercase: `flutter` (pubspec.yaml), `react`, `node`, `python`, `android`, `ios`, and so on. Detect it from the repo's manifests; reuse an existing vault folder when one matches.
+- Notes about a tool rather than the app stack (Claude Code, git, Obsidian, CI) go in a folder named for that tool, e.g. `claude-code/`.
+- A note spanning stacks goes in the main one and links to the others with `[[wikilinks]]`.
+- The project it came from goes in frontmatter (`project:`) and tags, never in the folder path.
+- Create missing folders. Slugs are lowercase-kebab.
 
 ## When to write (automatic, no need to ask)
 
@@ -39,10 +45,11 @@ Update an existing note instead of making a duplicate. Do this as part of the st
 ```markdown
 ---
 date: YYYY-MM-DD
-project: <project>
+stack: <stack>
+project: <project>   # repo the note came from, e.g. breathe-out
 type: research | finding | decision
 status: draft | confirmed | resolved | superseded
-tags: [<project>, <area>]
+tags: [<stack>, <area>]
 ---
 
 # <Title>
@@ -62,6 +69,6 @@ tags: [<project>, <area>]
 ## Never
 
 - Never write tokens, keys, passwords, PII or real user data into the vault. It syncs to other devices and a git remote. Redact or describe instead.
-- Never delete or rewrite the user's own notes; only create notes in `<project>/` and append to notes you created.
+- Never delete or rewrite the user's own notes; only create notes in `<stack>/` and append to notes you created.
 - Never commit or push the vault. Obsidian Git handles sync. Commit it only when the user asks, with a Conventional Commit message.
 - Keep it short: a note records what the future reader needs, not a transcript.
