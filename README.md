@@ -37,8 +37,8 @@ Done. From now on Claude follows the rules in this project without further teach
 
 | Plugin | Contents |
 |---|---|
-| `playbook-core` | Skills `bugfix-playbook`, `feature-playbook`, `changelog-upkeep`, `commit-conventions`, `project-hygiene`, `obsidian-notes`, `grill-me`, `loop-engineering`; a SessionStart hook that keeps the core rules always-on; `/playbook-core:init`, `/playbook-core:loop-init` |
-| `playbook-flutter-stacked` (opt-in) | Skills `flutter-stacked-architecture`, `flutter-ui-conventions`, `flutter-ui-component`, `flutter-layer-commits`; `/playbook-flutter-stacked:init` |
+| `playbook-core` | Skills `bugfix-playbook`, `feature-playbook`, `changelog-upkeep`, `commit-conventions`, `project-hygiene`, `obsidian-notes`, `grill-me`, `loop-engineering`, `subagent-playbook`; agents `independent-reviewer`, `hygiene-auditor`, `flow-verifier`; a SessionStart hook that keeps the core rules always-on; `/playbook-core:init`, `/playbook-core:loop-init` |
+| `playbook-flutter-stacked` (opt-in) | Skills `flutter-stacked-architecture`, `flutter-ui-conventions`, `flutter-ui-component`, `flutter-layer-commits`; agents `mvvm-auditor`, `l10n-checker`; `/playbook-flutter-stacked:init` |
 
 ### The rules, in short
 
@@ -92,8 +92,8 @@ claude plugin marketplace add ./path/to/gw-claude-plugin
 ```
 .claude-plugin/marketplace.json
 plugins/
-  playbook-core/             skills/ commands/ hooks/ scripts/ context/
-  playbook-flutter-stacked/  skills/ commands/
+  playbook-core/             skills/ agents/ commands/ hooks/ scripts/ context/
+  playbook-flutter-stacked/  skills/ agents/ commands/
 ```
 
 ## Adding a stack pack
