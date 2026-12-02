@@ -39,6 +39,7 @@ Done. From now on Claude follows the rules in this project without further teach
 |---|---|
 | `playbook-core` | Skills `bugfix-playbook`, `feature-playbook`, `changelog-upkeep`, `commit-conventions`, `project-hygiene`, `obsidian-notes`, `grill-me`, `loop-engineering`, `subagent-playbook`; agents `independent-reviewer`, `hygiene-auditor`, `flow-verifier`; a SessionStart hook that keeps the core rules always-on; `/playbook-core:init`, `/playbook-core:loop-init` |
 | `playbook-flutter-stacked` (opt-in) | Skills `flutter-stacked-architecture`, `flutter-ui-conventions`, `flutter-ui-component`, `flutter-layer-commits`; agents `mvvm-auditor`, `l10n-checker`; `/playbook-flutter-stacked:init` |
+| `playbook-research` (opt-in) | Skills `firecrawl-market-research`, `competitive-analysis-financial`, `competitive-analysis-office` |
 
 ### The rules, in short
 

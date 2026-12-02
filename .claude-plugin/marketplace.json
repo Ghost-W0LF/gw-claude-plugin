@@ -12,6 +12,11 @@
       "name": "playbook-flutter-stacked",
       "source": "./plugins/playbook-flutter-stacked",
       "description": "Flutter + Stacked pack: strict MVVM architecture, UI conventions, per-layer commits."
+    },
+    {
+      "name": "playbook-research",
+      "source": "./plugins/playbook-research",
+      "description": "Research skills: cited market research (Firecrawl) and competitive analysis."
     }
   ]
 }
